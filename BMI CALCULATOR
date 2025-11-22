@@ -1,0 +1,78 @@
+#include <stdio.h>
+
+int main() {
+    float weight, height, bmi, convertedHeight;
+    int heightChoice, weightChoice, convertChoice;
+
+    printf("---- BMI CALCULATOR ----\n");
+
+    // Height selection
+    printf("\nChoose Height Unit:\n");
+    printf("1. Meters (m)\n");
+    printf("2. Centimeters (cm)\n");
+    printf("3. Convert Meters → Centimeters\n");
+    printf("Enter your choice: ");
+    scanf("%d", &heightChoice);
+
+    if (heightChoice == 1) {
+        printf("Enter height in meters: ");
+        scanf("%f", &height);
+    } 
+    else if (heightChoice == 2) {
+        printf("Enter height in centimeters: ");
+        scanf("%f", &height);
+        height = height / 100.0;  // convert cm to m
+    }
+    else if (heightChoice == 3) {
+        printf("Enter height in meters: ");
+        scanf("%f", &convertedHeight);
+        printf("Height in centimeters = %.2f cm\n", convertedHeight * 100);
+        
+        // Now use the same height for BMI (converted to meters)
+        height = convertedHeight;  
+    }
+    else {
+        printf("Invalid height choice!\n");
+        return 0;
+    }
+
+    // Weight selection
+    printf("\nChoose Weight Unit:\n");
+    printf("1. Kilograms (kg)\n");
+    printf("2. Pounds (lbs)\n");
+    printf("Enter your choice: ");
+    scanf("%d", &weightChoice);
+
+    if (weightChoice == 1) {
+        printf("Enter weight in kg: ");
+        scanf("%f", &weight);
+    } 
+    else if (weightChoice == 2) {
+        printf("Enter weight in lbs: ");
+        scanf("%f", &weight);
+        weight = weight * 0.453592;  // convert lbs → kg
+    } 
+    else {
+        printf("Invalid weight choice!\n");
+        return 0;
+    }
+
+    // BMI calculation
+    bmi = weight / (height * height);
+
+    printf("\n----- BMI REPORT -----\n");
+    printf("Your BMI is: %.2f\n", bmi);
+
+    if (bmi < 18.5)
+        printf("Category: Underweight\n");
+    else if (bmi < 24.9)
+        printf("Category: Normal weight\n");
+    else if (bmi < 29.9)
+        printf("Category: Overweight\n");
+    else
+        printf("Category: Obese\n");
+
+    printf("-----------------------\n");
+
+    return 0;
+}
